@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Dimitrie ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>❤️ Oi, Vida. ❤️</h1>
+
+        <p>
+            Se você chegou até aqui,
+            significa que passou pelo teste. 😌
+        </p>
+
+        <button id="btnPresente" onclick="abrirPresente()">
+            🎁 Abrir meu presente
+        </button>
+
+        <div id="carta" style="display:none; margin-top:25px;">
+
+            <h2>💌 Uma cartinha para você</h2>
+
+            <img src="WhatsApp Image 2026-06-10 at 16.19.31.jpeg" alt="Nós dois" class="foto">
+
+            <img src="WhatsApp Image 2026-06-10 at 16.23.28.jpeg" alt="Nós dois" class="foto">
+
+            <p id="textoCarta"></p>
+
+            <h2 id="final" style="display:none; margin-top:30px;">
+                ❤️ Feliz Dia dos Namorados, Vida. ❤️
+            </h2>
+
+            <button
+                id="btnMusica"
+                style="display:none; margin-top:20px;"
+                onclick="abrirMusica()">
+                🎵 Nossa Música
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function abrirPresente() {
+
+            document.getElementById("carta").style.display = "block";
+
+            document.getElementById("btnPresente").style.display = "none";
+
+            escreverCarta();
+        }
+
+        function escreverCarta() {
+
+            const texto = `Quem diria que aqueles dois estranhos que se conheceram em um Programa Aprendiz acabariam escrevendo uma história tão bonita?
+
+Entre os trancos e barrancos, as conversas, as risadas, os momentos difíceis e os momentos inesquecíveis, fomos construindo algo que hoje significa muito para mim.
+
+E agora estamos aqui, comemorando o primeiro Dia dos Namorados juntos. ❤️
+
+Se alguém tivesse me contado isso lá no começo, eu provavelmente não acreditaria.
+
+Mas ainda bem que a vida adora surpreender a gente.
+
+Eu te amo muito, Dimi. ❤️`;
+
+            let i = 0;
+
+            const destino =
+                document.getElementById("textoCarta");
+
+            function digitar() {
+
+                if (i < texto.length) {
+
+                    destino.innerHTML += texto.charAt(i);
+
+                    i++;
+
+                    setTimeout(digitar, 35);
+
+                } else {
+
+                    document.getElementById("final").style.display = "block";
+
+                    document.getElementById("btnMusica").style.display = "inline-block";
+
+                }
+
+            }
+
+            digitar();
+        }
+
+        function abrirMusica() {
+
+            window.open(
+                "https://music.youtube.com/watch?v=nmw6yW9R2XM&si=aSY-QTnAfMjusx9p",
+                "_blank"
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
